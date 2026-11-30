@@ -13,12 +13,12 @@ nothing; everything else works:
 | Zen version | Look settings | Behaviour preferences with no effect (they do not exist yet) |
 |---|---|---|
 | 1.15.5b and older | **Not supported**: before Firefox 143 the URL bar's background element has another name | - |
-| 1.16b | All except hiding the site data, split view and copy URL buttons (Zen does not have them yet) | `zen.urlbar.open-on-startup`, `zen.urlbar.show-pip-button`, `zen.urlbar.show-contextual-id`, `zen.urlbar.single-toolbar-show-copy-url`, `browser.urlbar.closeOnWindowBlur`, `browser.urlbar.trimWww`, `browser.urlbar.share-button.enabled`, `browser.urlbar.shortcuts.workspaces`, `zen.theme.acrylic-urlbar`, `zen.urlbar.show-pinned`, `zen.urlbar.show-sponsored`, `zen.urlbar.single-toolbar-show-zoom-button` |
+| 1.16b | All except hiding the site data, split view and copy URL buttons (Zen does not have them yet) | `zen.urlbar.open-on-startup`, `zen.urlbar.show-pip-button`, `zen.urlbar.show-contextual-id`, `zen.urlbar.single-toolbar-show-copy-url`, `browser.urlbar.closeOnWindowBlur`, `browser.urlbar.trimWww`, `browser.urlbar.share-button.enabled`, `browser.urlbar.shortcuts.workspaces`, `zen.theme.acrylic-urlbar`, `zen.urlbar.show-pinned`, `zen.urlbar.show-sponsored`, `zen.urlbar.single-toolbar-show-zoom-button`, `browser.urlbar.unifiedSearchButton.historyInSearchMode` |
 | 1.17b | All except hiding the split view button | The same as 1.16b, except `zen.urlbar.show-contextual-id`, which works |
-| 1.18b, 1.19.9b, 1.21b | All | `zen.urlbar.single-toolbar-show-zoom-button`; in 1.19.9b also `browser.urlbar.trimWww`, `browser.urlbar.share-button.enabled`, `browser.urlbar.shortcuts.workspaces`, `zen.theme.acrylic-urlbar`, `zen.urlbar.show-pinned`, `zen.urlbar.show-sponsored` |
+| 1.18b, 1.19.9b, 1.21b | All | `zen.urlbar.single-toolbar-show-zoom-button`, `browser.urlbar.unifiedSearchButton.historyInSearchMode` (added in 1.21.15b); in 1.19.9b also `browser.urlbar.trimWww`, `browser.urlbar.share-button.enabled`, `browser.urlbar.shortcuts.workspaces`, `zen.theme.acrylic-urlbar`, `zen.urlbar.show-pinned`, `zen.urlbar.show-sponsored` |
 | 1.22b, 1.23b | All | `zen.theme.acrylic-urlbar` (added in 1.23.1b), `zen.urlbar.show-pinned` and `zen.urlbar.show-sponsored` (added in 1.23.3b), `zen.urlbar.single-toolbar-show-zoom-button` (added in 1.24.3b) |
 | 1.23.3b, 1.23.4b, 1.24b, 1.24.1b, 1.24.2b | All | `zen.urlbar.single-toolbar-show-zoom-button` |
-| 1.24.3b | All | None |
+| 1.24.3b, 1.25b | All | None |
 
 A version between two rows works at least as well as the row above it: Zen and Firefox only added
 these buttons and preferences over time, never removed them.
@@ -48,10 +48,21 @@ too, and `update.sh` and `uninstall.sh` were run. The stylesheet the scripts wri
 the one Zen writes itself, with other mods installed (one of them turned off): they match except for
 the time stamp.
 
+On 1.25b, `install.sh` was run on a fresh profile, the mod was applied as soon as Zen started, and
+the stylesheet the scripts write matched Zen's own except for the time stamp. Every look setting was
+set and checked in the real URL bar (again on 1.24.3b too), and the blur on screen. Each behaviour
+preference's type and default were read from the running Zen, and the code that uses each one was
+compared with 1.24.3b; where it changed, the preference was tried in the running Zen or the new code
+was compared line by line with the old. `update.sh`, `configure.sh` and `uninstall.sh` were run
+against it, and Little Zen's URL-bar-only window was checked with and without the mod. Which version
+added `browser.urlbar.unifiedSearchButton.historyInSearchMode` was read from the builds of 1.16b to
+1.24b (it arrived with Firefox 154 in 1.21.15b), and the preference was tried in the running 1.22b,
+1.24.3b and 1.25b.
+
 </details>
 
 > [!CAUTION]
-> Zen versions newer than 1.24.3b were not available to test. Zen changes its URL bar now and then,
+> Zen versions newer than 1.25b were not available to test. Zen changes its URL bar now and then,
 > so a future version may need an update of this mod.
 
 ## Tools used by the scripts

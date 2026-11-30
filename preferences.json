@@ -581,6 +581,11 @@
         "type": "checkbox"
     },
     {
+        "property": "browser.urlbar.unifiedSearchButton.historyInSearchMode",
+        "label": "Search · History, bookmarks and tabs when searching with one engine, e.g. @google (Zen 1.21.15b+)",
+        "type": "checkbox"
+    },
+    {
         "property": "zen.urlbar.hide-one-offs",
         "label": "Search · Hide the search-engine buttons row (needs a restart)",
         "type": "checkbox"

@@ -38,3 +38,6 @@
   element Zen names after the mod, and the Zen-only `-moz-bool-pref` is no longer needed.
 - **The mod is there as soon as Zen starts** after installing or updating, instead of only after Zen
   happens to rebuild its mod stylesheet (Zen 1.24.3b and newer no longer rebuild it at startup).
+- **Little Zen's URL-bar-only window stays whole** (Zen 1.25b): Zen sizes that window to the URL bar,
+  so the floating width and distance-from-top settings, which would push the bar partly out of it, are
+  not applied there. The rest of the look is.

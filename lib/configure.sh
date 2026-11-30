@@ -218,7 +218,7 @@ configure_interactive() {
     say "${C_BOLD}URL bar behaviour$C_RESET"
     say "These are Zen's own about:config preferences. For each one press Enter to keep"
     say "it, d to go back to Zen's default, or q to stop and review your answers."
-    say "On/off options can also be changed later in Settings > Zen Mods > $MOD_NAME;"
+    say "On/off options can also be changed later in $(mods_settings_path) > $MOD_NAME;"
     say "numbers can only be changed here or in about:config."
     say ""
     for ((s = 0; s < ${#SECTION_TITLE[@]}; s++)); do
@@ -286,8 +286,12 @@ cfg_run_questions() {
 }
 
 configure_list() {
-    local i s=-1 raw mark
+    local i s=-1 raw mark width=0
     cfg_load_state
+    # The values line up after the longest preference name.
+    for ((i = 0; i < ${#CAT_PREF[@]}; i++)); do
+        [ "${#CAT_PREF[$i]}" -gt "$width" ] && width=${#CAT_PREF[$i]}
+    done
     for ((i = 0; i < ${#CAT_PREF[@]}; i++)); do
         if [ "${CAT_SECTION[$i]}" != "$s" ]; then
             s=${CAT_SECTION[$i]}
@@ -297,6 +301,6 @@ configure_list() {
         raw=$(cfg_effective_raw "$i")
         mark=""
         [ -z "${CUR_RAW[$i]}" ] && mark=" $C_DIM(Zen default)$C_RESET"
-        printf '  %-52s %s%s\n' "${CAT_PREF[$i]}" "$(cfg_display "$i" "$raw")" "$mark"
+        printf '  %-*s %s%s\n' "$width" "${CAT_PREF[$i]}" "$(cfg_display "$i" "$raw")" "$mark"
     done
 }

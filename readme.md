@@ -52,8 +52,8 @@ its look and its behaviour.
 
 > [!WARNING]
 > If you use the original Cleaned URL Bar or Better Cleaned URL Bar, remove or disable it in
-> **Settings > Zen Mods**: they style the same elements and would conflict. Their settings are not
-> reused; this mod has its own.
+> **Settings > Mods** (**Settings > Zen Mods** before Zen 1.25b): they style the same elements and
+> would conflict. Their settings are not reused; this mod has its own.
 
 To pick another profile, run it from a clone, or install on Windows by hand, see
 [Install, update and uninstall](docs/install.md).
@@ -62,7 +62,8 @@ To pick another profile, run it from a clone, or install on Windows by hand, see
 
 ### Look
 
-Open **Settings > Zen Mods > Cleaned URL Bar Extended**. Every change applies instantly.
+Open **Settings > Mods** (**Settings > Zen Mods** before Zen 1.25b) and click the gear button of
+**Cleaned URL Bar Extended**. Every change applies instantly.
 
 ![The mod's settings in Zen](docs/settings.png)
 
@@ -117,7 +118,7 @@ What each script does, its options and what stays on your computer:
 |---|---|
 | [Install, update and uninstall](docs/install.md) | Choosing a profile, script options, what each script changes, what is kept on your computer, installing by hand (Windows) |
 | [Look settings](docs/look-settings.md) | All 46 look settings, the values they accept and their defaults |
-| [Behaviour settings](docs/behaviour-settings.md) | All 60 behaviour preferences `configure.sh` asks about, their Zen defaults and which are in Zen's settings page |
+| [Behaviour settings](docs/behaviour-settings.md) | All 61 behaviour preferences `configure.sh` asks about, their Zen defaults and which are in Zen's settings page |
 | [Requirements](docs/requirements.md) | Which Zen versions support which options, and the tools the scripts use |
 | [How it works](docs/how-it-works.md) | How Zen loads the mod and what was fixed compared to the original |
 | [Development](docs/development.md) | Running the tests and adding behaviour questions |

@@ -1,7 +1,7 @@
 # URL bar about:config preferences asked by configure.sh.
 #
 # Every bool and choice preference listed here is also exposed in preferences.json
-# (Zen Settings > Mods); integer preferences only live here because Zen's mod
+# (Zen's mod settings page); integer preferences only live here because Zen's mod
 # settings page can't edit numbers (tests/test_consistency.py checks both stay in sync).
 #
 # Line formats (fields separated by "|", no "|" allowed inside a field):
@@ -47,7 +47,7 @@ bool|browser.urlbar.trimWww|false||Hide a leading "www."?|||1
 bool|browser.urlbar.untrimOnUserInteraction.featureGate|true||Show the full address (with https://) as soon as you click into the URL bar?|||1
 bool|browser.urlbar.decodeURLsOnCopy|false||Copy addresses in readable form (for example a space instead of %20)?|||1
 
-@section|Buttons and icons|Buttons Zen itself can show or hide in the URL bar (the mod adds more icon options in Zen Settings > Mods).
+@section|Buttons and icons|Buttons Zen itself can show or hide in the URL bar (the mod adds more icon options in its own settings in Zen).
 bool|zen.urlbar.show-protections-icon|false||Show the tracking-protection shield icon?|||1
 bool|zen.urlbar.show-pip-button|false||Show the Picture-in-Picture button when a page plays video?|||1
 bool|zen.urlbar.show-contextual-id|false||Show the container label when a tab is in a container?|||1
@@ -87,6 +87,7 @@ bool|browser.search.suggest.enabled.private|false|browser.search.suggest.enabled
 bool|browser.urlbar.richSuggestions.tail|true|browser.search.suggest.enabled|Show "tail" suggestions that complete only the end of a long query?|||1
 bool|browser.formfill.enable|false||Remember search and form history?|Needed to suggest your past searches. Note: this also makes Zen remember what you type in web forms.||1
 int|browser.urlbar.maxHistoricalSearchSuggestions|2|browser.formfill.enable|How many of your past searches should be suggested at most?|||1
+bool|browser.urlbar.unifiedSearchButton.historyInSearchMode|false||When you search with one engine (for example after typing "@google "), also show matching history, bookmarks and open tabs?|Off = only searches with that engine are shown. Needs Zen 1.21.15b or newer.||3
 bool|zen.urlbar.hide-one-offs|true||Hide the row of search-engine buttons at the bottom of the dropdown?|Takes effect after restarting Zen.||1
 bool|browser.urlbar.shortcuts.bookmarks|true|!zen.urlbar.hide-one-offs|Show a "search bookmarks" button in that row?|||1
 bool|browser.urlbar.shortcuts.tabs|true|!zen.urlbar.hide-one-offs|Show a "search tabs" button in that row?|||1

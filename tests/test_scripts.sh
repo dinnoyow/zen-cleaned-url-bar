@@ -687,6 +687,33 @@ test_version_dependent_default() {
     check "unknown version: newest default shown" listed 'on \(Zen default\)'
 }
 
+# Zen 1.25b moved the mod settings behind Settings > Mods (its own settings
+# window); older versions have Settings > Zen Mods. The scripts name the right one.
+test_mods_settings_path() {
+    new_home
+    local zen="$HOME_DIR/.zen" p
+    make_profile "$zen" "Profiles/s.s"
+    printf '[Profile0]\nName=S\nIsRelative=1\nPath=Profiles/s.s\nDefault=1\n' >"$zen/profiles.ini"
+    p="$zen/Profiles/s.s"
+    settings_version() { printf '[Compatibility]\nLastVersion=%s_20261129013403/20261129013403\n' "$1" >"$p/compatibility.ini"; }
+
+    settings_version 1.24.3b
+    run install.sh --no-configure
+    check "1.24.3b: install names Settings > Zen Mods" out_has "Settings > Zen Mods > Cleaned URL Bar Extended."
+    run_tty $'1\nq\n' configure.sh
+    check "1.24.3b: configure names Settings > Zen Mods" out_has "changed later in Settings > Zen Mods > Cleaned URL Bar Extended;"
+
+    settings_version 1.25b
+    run install.sh --no-configure
+    check "1.25b: install names Settings > Mods" out_has "Settings > Mods > Cleaned URL Bar Extended."
+    run_tty $'1\nq\n' configure.sh
+    check "1.25b: configure names Settings > Mods" out_has "changed later in Settings > Mods > Cleaned URL Bar Extended;"
+
+    rm -f "$p/compatibility.ini"
+    run install.sh --no-configure
+    check "unknown version: install names the newest path" out_has "Settings > Mods > Cleaned URL Bar Extended."
+}
+
 test_nothing_left_behind() {
     local left
     left=$(ls -A "$T/tmp")
@@ -715,7 +742,7 @@ test_pref_string_escaping() {
 for t in test_bootstrap_blocks_identical test_install_legacy_root test_xdg_flatpak_and_ambiguity \
     test_absolute_profile_and_fresh_files test_macos_layout test_invalid_themes_json test_mods_stylesheet test_zen_running \
     test_configure test_version_dependent_default test_pref_string_escaping test_backup_removal_failure \
-    test_update_behaviour test_nothing_left_behind; do
+    test_update_behaviour test_mods_settings_path test_nothing_left_behind; do
     $t
 done
 

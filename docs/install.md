@@ -134,7 +134,8 @@ The scripts do not run on Windows. There (or to do it yourself anywhere):
 3. Open `zen-themes.json` in the profile (create it with `{}` if it does not exist). Add the content of
    [`theme.json`](../theme.json) as a new entry with the key `"zen-cleaned-url-bar-extended"` and an
    extra `"enabled": true`.
-4. Start Zen, open **Settings > Zen Mods** and turn **Cleaned URL Bar Extended** off and on again with
-   its switch. That makes Zen rebuild its mod stylesheet and save the defaults of the mod's settings,
-   so the new URL bar appears right away. Zen only does this when a mod changes in Zen; it does not
-   pick up files added while it was closed by itself.
+4. Start Zen, open **Settings > Mods** (**Settings > Zen Mods** before Zen 1.25b) and turn
+   **Cleaned URL Bar Extended** off and on again with its switch. That makes Zen rebuild its mod
+   stylesheet and save the defaults of the mod's settings, so the new URL bar appears right away.
+   Zen only does this when a mod changes in Zen; it does not pick up files added while it was closed
+   by itself.

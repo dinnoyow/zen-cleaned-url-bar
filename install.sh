@@ -106,7 +106,7 @@ main() {
         ok "Installed $MOD_NAME $version into $MOD_DIR"
     fi
     say "    Start Zen to see it. Customise it in"
-    say "    Settings > Zen Mods > $MOD_NAME."
+    say "    $(mods_settings_path) > $MOD_NAME."
     if [ ${#MIGRATED[@]} -gt 0 ]; then
         ok "Moved settings that Zen renamed:"
         printf '    %s\n' "${MIGRATED[@]}"

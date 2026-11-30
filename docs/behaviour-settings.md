@@ -5,9 +5,9 @@
 The URL bar's behaviour comes from Zen's own preferences, the ones you could also edit in
 `about:config`. There are two ways to change them:
 
-- **Zen's mod settings page** (**Settings > Zen Mods > Cleaned URL Bar Extended**, below the look
-  options) has the on/off and choice preferences. These are the ones marked **Yes** in the "In mod
-  settings" column below.
+- **Zen's mod settings page** (**Settings > Mods**, or **Settings > Zen Mods** before Zen 1.25b, then
+  the gear button of **Cleaned URL Bar Extended**, below the look options) has the on/off and choice
+  preferences. These are the ones marked **Yes** in the "In mod settings" column below.
 - **`configure.sh`** asks about all of them, one question at a time, including the numbers the
   settings page cannot edit:
 
@@ -19,7 +19,7 @@ The URL bar's behaviour comes from Zen's own preferences, the ones you could als
   [Install, update and uninstall](install.md#the-scripts-at-a-glance).
 
 These are normal Zen preferences: they stay when the mod is disabled or removed, unless you uninstall
-with `--reset-prefs`. The "Zen default" column shows the default of Zen 1.24.3b and notes where an
+with `--reset-prefs`. The "Zen default" column shows the default of Zen 1.25b and notes where an
 older Zen had another one; `configure.sh` uses the default of the Zen version that last opened your
 profile.
 
@@ -75,7 +75,7 @@ How the address of the current page is shown.
 
 ## Buttons and icons
 
-Buttons Zen itself can show or hide in the URL bar (the mod adds more icon options in Zen Settings > Mods).
+Buttons Zen itself can show or hide in the URL bar (the mod adds more icon options in its own settings in Zen).
 
 | Question | Preference | Zen default | In mod settings |
 |---|---|---|---|
@@ -128,6 +128,7 @@ What happens with text that is not an address, and search-engine suggestions.
 | Show "tail" suggestions that complete only the end of a long query?<br><sub>Only asked when `browser.search.suggest.enabled` is on.</sub> | `browser.urlbar.richSuggestions.tail` | on | Yes |
 | Remember search and form history?<br><sub>Needed to suggest your past searches. Note: this also makes Zen remember what you type in web forms.</sub> | `browser.formfill.enable` | off | Yes |
 | How many of your past searches should be suggested at most?<br><sub>Only asked when `browser.formfill.enable` is on.</sub> | `browser.urlbar.maxHistoricalSearchSuggestions` | `2` | No |
+| When you search with one engine (for example after typing "@google "), also show matching history, bookmarks and open tabs?<br><sub>Off = only searches with that engine are shown. Needs Zen 1.21.15b or newer.</sub> | `browser.urlbar.unifiedSearchButton.historyInSearchMode` | off | Yes |
 | Hide the row of search-engine buttons at the bottom of the dropdown?<br><sub>Takes effect after restarting Zen.</sub> | `zen.urlbar.hide-one-offs` | on | Yes |
 | Show a "search bookmarks" button in that row?<br><sub>Only asked when `zen.urlbar.hide-one-offs` is off.</sub> | `browser.urlbar.shortcuts.bookmarks` | on | Yes |
 | Show a "search tabs" button in that row?<br><sub>Only asked when `zen.urlbar.hide-one-offs` is off.</sub> | `browser.urlbar.shortcuts.tabs` | on | Yes |

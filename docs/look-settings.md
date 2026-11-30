@@ -2,8 +2,9 @@
 
 [Back to the README](../readme.md)
 
-All look settings are in **Settings > Zen Mods > Cleaned URL Bar Extended** and apply instantly. They
-are grouped by the part of the URL bar they change:
+All look settings are in **Settings > Mods** (**Settings > Zen Mods** before Zen 1.25b), behind the gear
+button of **Cleaned URL Bar Extended**, and apply instantly. They are grouped by the part of the URL
+bar they change:
 
 - [Panel](#panel): the URL bar while it is open, expanded in place or floating.
 - [Results](#results): the rows in the open URL bar.
@@ -45,8 +46,8 @@ are grouped by the part of the URL bar they change:
 | Border | A CSS border, e.g. `2px solid #808080`. `none` = no border | `3px solid hsl(0 0 50 / 10%)` |
 | Remove the drop shadow | On or off | off |
 | Remove the line between the text field and the results | On or off | on |
-| Width when floating | A percentage of the window, e.g. `60%`, or pixels, e.g. `800px`. Only while the bar floats | empty |
-| Distance from the top when floating | A percentage of the window height, e.g. `20%`, or pixels, e.g. `150px`. Only while the bar floats | empty |
+| Width when floating | A percentage of the window, e.g. `60%`, or pixels, e.g. `800px`. Only while the bar floats, and not in Little Zen's URL-bar-only window (Zen fits that window to the bar) | empty |
+| Distance from the top when floating | A percentage of the window height, e.g. `20%`, or pixels, e.g. `150px`. Only while the bar floats, and not in Little Zen's URL-bar-only window | empty |
 | Font | A font, e.g. `Inter` | empty |
 | Typed text size | A size, e.g. `18px` or `1.2em` | empty |
 | Typed text colour | A CSS colour, e.g. `#ffffff` | empty |

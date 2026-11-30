@@ -676,6 +676,18 @@ EOF
     return 0
 }
 
+# Prints the way to Zen's mod settings for ZEN_VERSION (set by load_catalogue).
+# From Zen 1.25b, Settings opens Zen's own settings window, whose "Mods" link
+# leads to the "Zen Mods" page; before, "Zen Mods" was in Settings itself. An
+# unknown version gets the newest way, as Zen keeps itself up to date.
+mods_settings_path() {
+    if [ -z "$ZEN_VERSION" ] || version_at_least "$ZEN_VERSION" 1.25b; then
+        printf 'Settings > Mods'
+    else
+        printf 'Settings > Zen Mods'
+    fi
+}
+
 # Prints the default that applies to Zen version $2 from a catalogue default
 # field such as "false;1.24.2b=true" (see lib/catalogue.txt). An empty version
 # means unknown: the newest default is used, as Zen keeps itself up to date.

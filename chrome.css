@@ -17,8 +17,10 @@
 
   /* Firefox 150+ (Zen 1.19.9b+) removed the stacking context from #browser, so
      backdrop-filter on the URL bar no longer sees the page behind it. A no-op
-     backdrop-filter on #browser restores it. Only added while a blur is set, so
-     that extra stacking context does not exist otherwise. */
+     backdrop-filter on #browser restores it. Zen 1.25b (Firefox 161) blurs the
+     page without it; it stays for older versions and does no harm there. Only
+     added while a blur is set, so that extra stacking context does not exist
+     otherwise. */
   @media -moz-pref("mod.cleanedurlbarext.panel.blur") {
     #browser {
       backdrop-filter: blur(0) !important;
@@ -76,8 +78,11 @@
     }
   }
 
+  /* Width and top position of the floating URL bar. Not in Little Zen's URL-bar-only
+     window (Zen 1.25b+): Zen sizes that window to the bar and pins the bar to it, so
+     moving or narrowing the bar would cut it off. */
   @media -moz-pref("mod.cleanedurlbarext.panel.width") {
-    #urlbar[open][zen-floating-urlbar="true"] {
+    :root:not([zen-little-window-urlbar-only]) #urlbar[open][zen-floating-urlbar="true"] {
       width: var(--mod-cleanedurlbarext-panel-width) !important;
       min-width: 0 !important;
       max-width: 100% !important;
@@ -85,7 +90,7 @@
   }
 
   @media -moz-pref("mod.cleanedurlbarext.panel.top") {
-    #urlbar[open][zen-floating-urlbar="true"] {
+    :root:not([zen-little-window-urlbar-only]) #urlbar[open][zen-floating-urlbar="true"] {
       top: var(--mod-cleanedurlbarext-panel-top) !important;
     }
   }

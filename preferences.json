@@ -476,6 +476,11 @@
         "type": "checkbox"
     },
     {
+        "property": "browser.urlbar.suggest.topsites",
+        "label": "Suggestions · Top sites when the URL bar is empty (Zen 1.25.1b+)",
+        "type": "checkbox"
+    },
+    {
         "property": "zen.urlbar.show-pinned",
         "label": "Suggestions · Pinned shortcuts when the URL bar is empty",
         "type": "checkbox"

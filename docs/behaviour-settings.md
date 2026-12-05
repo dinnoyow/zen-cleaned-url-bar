@@ -29,10 +29,12 @@ profile.
 >   default. The table notes these as "Only asked when...".
 > - Hiding or showing the search-engine buttons row (`zen.urlbar.hide-one-offs`) takes effect after
 >   restarting Zen.
-> - Zen locks a few URL bar preferences (sponsored "quick suggest" results and top-site suggestions)
->   and turns off the services behind others (trending searches, weather, Firefox Suggest), so they
->   are not offered here.
-> - Some preferences do not exist in older Zen versions, so changing them does nothing there. See
+> - Zen locks a few URL bar preferences (sponsored "quick suggest" results) and turns off the
+>   services behind others (trending searches, weather, Firefox Suggest), so they are not offered
+>   here.
+> - Some preferences do not exist in older Zen versions, so changing them does nothing there. Top
+>   sites (`browser.urlbar.suggest.topsites`) exist but Zen locks them on before 1.25.1b: an answer
+>   is still saved and takes effect once you update Zen. See
 >   [Requirements](requirements.md#zen-browser).
 
 ## Sections
@@ -97,8 +99,9 @@ Which kinds of results appear in the dropdown.
 | Suggest bookmarks? | `browser.urlbar.suggest.bookmark` | on | Yes |
 | Suggest tabs you already have open ("Switch to tab")? | `browser.urlbar.suggest.openpage` | on | Yes |
 | Suggest tabs open on your other synced devices?<br><sub>Needs Zen Sync with tabs syncing enabled.</sub> | `browser.urlbar.suggest.remotetab` | on | Yes |
-| When the URL bar is empty, include your pinned shortcuts?<br><sub>The empty URL bar shows your top sites; this controls the pinned ones among them.</sub> | `zen.urlbar.show-pinned` | on | Yes |
-| When the URL bar is empty, include sponsored shortcuts? | `zen.urlbar.show-sponsored` | off | Yes |
+| When the URL bar is empty, show your top sites?<br><sub>Top sites are your most visited sites plus pinned and default shortcuts. Off = the empty URL bar shows none of them. Needs Zen 1.25.1b or newer: older versions lock it on.</sub> | `browser.urlbar.suggest.topsites` | on | Yes |
+| When the URL bar is empty, include your pinned shortcuts?<br><sub>The empty URL bar shows your top sites; this controls the pinned ones among them. Only asked when `browser.urlbar.suggest.topsites` is on.</sub> | `zen.urlbar.show-pinned` | on | Yes |
+| When the URL bar is empty, include sponsored shortcuts?<br><sub>Only asked when `browser.urlbar.suggest.topsites` is on.</sub> | `zen.urlbar.show-sponsored` | off | Yes |
 | Suggest search engines whose name or keyword matches what you type (tab-to-search)? | `browser.urlbar.suggest.engines` | on | Yes |
 | Suggest the link you just copied? | `browser.urlbar.suggest.clipboard` | on | Yes |
 | Show a calculator result when you type a math expression? | `browser.urlbar.suggest.calculator` | on | Yes |

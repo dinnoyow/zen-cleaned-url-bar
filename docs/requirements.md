@@ -19,6 +19,7 @@ nothing; everything else works:
 | 1.22b, 1.23b | All | `zen.theme.acrylic-urlbar` (added in 1.23.1b), `zen.urlbar.show-pinned` and `zen.urlbar.show-sponsored` (added in 1.23.3b), `zen.urlbar.single-toolbar-show-zoom-button` (added in 1.24.3b) |
 | 1.23.3b, 1.23.4b, 1.24b, 1.24.1b, 1.24.2b | All | `zen.urlbar.single-toolbar-show-zoom-button` |
 | 1.24.3b, 1.25b | All | None |
+| 1.25.1b | All | None |
 
 A version between two rows works at least as well as the row above it: Zen and Firefox only added
 these buttons and preferences over time, never removed them.
@@ -59,10 +60,18 @@ added `browser.urlbar.unifiedSearchButton.historyInSearchMode` was read from the
 1.24b (it arrived with Firefox 154 in 1.21.15b), and the preference was tried in the running 1.22b,
 1.24.3b and 1.25b.
 
+On 1.25.1b, the built files were compared with 1.25b: Zen's mod system did not change, and none of
+its URL bar changes affect the selectors the mod uses. `install.sh` was run on a fresh profile and the
+mod was applied as soon as Zen started. Every look setting was set and checked in the real URL bar,
+and the blur on screen. Each behaviour preference's type and default were read from the running Zen
+(all unchanged). Little Zen's URL-bar-only window was checked again, and so was the window that now
+replaces it when you open a page from it. `update.sh`, `configure.sh` and `uninstall.sh` were run
+against it, and a profile the mod was installed on with 1.25b kept the mod when opened in 1.25.1b.
+
 </details>
 
 > [!CAUTION]
-> Zen versions newer than 1.25b were not available to test. Zen changes its URL bar now and then,
+> Zen versions newer than 1.25.1b were not available to test. Zen changes its URL bar now and then,
 > so a future version may need an update of this mod.
 
 ## Tools used by the scripts

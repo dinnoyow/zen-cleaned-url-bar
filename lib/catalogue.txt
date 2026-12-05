@@ -61,8 +61,9 @@ bool|browser.urlbar.suggest.history|true||Suggest pages from your browsing histo
 bool|browser.urlbar.suggest.bookmark|true||Suggest bookmarks?|||1
 bool|browser.urlbar.suggest.openpage|true||Suggest tabs you already have open ("Switch to tab")?|||1
 bool|browser.urlbar.suggest.remotetab|true||Suggest tabs open on your other synced devices?|Needs Zen Sync with tabs syncing enabled.||1
-bool|zen.urlbar.show-pinned|true||When the URL bar is empty, include your pinned shortcuts?|The empty URL bar shows your top sites; this controls the pinned ones among them.||1
-bool|zen.urlbar.show-sponsored|false||When the URL bar is empty, include sponsored shortcuts?|||1
+bool|browser.urlbar.suggest.topsites|true||When the URL bar is empty, show your top sites?|Top sites are your most visited sites plus pinned and default shortcuts. Off = the empty URL bar shows none of them. Needs Zen 1.25.1b or newer: older versions lock it on.||4
+bool|zen.urlbar.show-pinned|true|browser.urlbar.suggest.topsites|When the URL bar is empty, include your pinned shortcuts?|The empty URL bar shows your top sites; this controls the pinned ones among them.||1
+bool|zen.urlbar.show-sponsored|false|browser.urlbar.suggest.topsites|When the URL bar is empty, include sponsored shortcuts?|||1
 bool|browser.urlbar.suggest.engines|true||Suggest search engines whose name or keyword matches what you type (tab-to-search)?|||1
 bool|browser.urlbar.suggest.clipboard|true||Suggest the link you just copied?|||1
 bool|browser.urlbar.suggest.calculator|true||Show a calculator result when you type a math expression?|||1

@@ -5,23 +5,25 @@
 ## Zen Browser
 
 **Zen 1.16b or newer** (Firefox 143 or newer) on Linux or macOS. **Every** look setting and behaviour
-question works on **Zen 1.24.3b or newer**.
+question works on **Zen 1.24.3b or newer**, except the top sites question
+(`browser.urlbar.suggest.topsites`), which needs **Zen 1.25.1b or newer**.
 
-On older versions some of Zen's buttons and preferences do not exist yet, so the settings for them do
-nothing; everything else works:
+On older versions some of Zen's buttons and preferences do not exist yet, or Zen locks them, so the
+settings for them do nothing; everything else works:
 
-| Zen version | Look settings | Behaviour preferences with no effect (they do not exist yet) |
+| Zen version | Look settings | Behaviour preferences with no effect (they do not exist yet, or Zen locks them) |
 |---|---|---|
 | 1.15.5b and older | **Not supported**: before Firefox 143 the URL bar's background element has another name | - |
-| 1.16b | All except hiding the site data, split view and copy URL buttons (Zen does not have them yet) | `zen.urlbar.open-on-startup`, `zen.urlbar.show-pip-button`, `zen.urlbar.show-contextual-id`, `zen.urlbar.single-toolbar-show-copy-url`, `browser.urlbar.closeOnWindowBlur`, `browser.urlbar.trimWww`, `browser.urlbar.share-button.enabled`, `browser.urlbar.shortcuts.workspaces`, `zen.theme.acrylic-urlbar`, `zen.urlbar.show-pinned`, `zen.urlbar.show-sponsored`, `zen.urlbar.single-toolbar-show-zoom-button`, `browser.urlbar.unifiedSearchButton.historyInSearchMode` |
+| 1.16b | All except hiding the site data, split view and copy URL buttons (Zen does not have them yet) | `zen.urlbar.open-on-startup`, `zen.urlbar.show-pip-button`, `zen.urlbar.show-contextual-id`, `zen.urlbar.single-toolbar-show-copy-url`, `browser.urlbar.closeOnWindowBlur`, `browser.urlbar.trimWww`, `browser.urlbar.share-button.enabled`, `browser.urlbar.shortcuts.workspaces`, `zen.theme.acrylic-urlbar`, `zen.urlbar.show-pinned`, `zen.urlbar.show-sponsored`, `zen.urlbar.single-toolbar-show-zoom-button`, `browser.urlbar.unifiedSearchButton.historyInSearchMode`, `browser.urlbar.suggest.topsites` |
 | 1.17b | All except hiding the split view button | The same as 1.16b, except `zen.urlbar.show-contextual-id`, which works |
-| 1.18b, 1.19.9b, 1.21b | All | `zen.urlbar.single-toolbar-show-zoom-button`, `browser.urlbar.unifiedSearchButton.historyInSearchMode` (added in 1.21.15b); in 1.19.9b also `browser.urlbar.trimWww`, `browser.urlbar.share-button.enabled`, `browser.urlbar.shortcuts.workspaces`, `zen.theme.acrylic-urlbar`, `zen.urlbar.show-pinned`, `zen.urlbar.show-sponsored` |
-| 1.22b, 1.23b | All | `zen.theme.acrylic-urlbar` (added in 1.23.1b), `zen.urlbar.show-pinned` and `zen.urlbar.show-sponsored` (added in 1.23.3b), `zen.urlbar.single-toolbar-show-zoom-button` (added in 1.24.3b) |
-| 1.23.3b, 1.23.4b, 1.24b, 1.24.1b, 1.24.2b | All | `zen.urlbar.single-toolbar-show-zoom-button` |
-| 1.24.3b, 1.25b | All | None |
+| 1.18b, 1.19.9b, 1.21b | All | `browser.urlbar.suggest.topsites`, `zen.urlbar.single-toolbar-show-zoom-button`, `browser.urlbar.unifiedSearchButton.historyInSearchMode` (added in 1.21.15b); in 1.19.9b also `browser.urlbar.trimWww`, `browser.urlbar.share-button.enabled`, `browser.urlbar.shortcuts.workspaces`, `zen.theme.acrylic-urlbar`, `zen.urlbar.show-pinned`, `zen.urlbar.show-sponsored` |
+| 1.22b, 1.23b | All | `browser.urlbar.suggest.topsites`, `zen.theme.acrylic-urlbar` (added in 1.23.1b), `zen.urlbar.show-pinned` and `zen.urlbar.show-sponsored` (added in 1.23.3b), `zen.urlbar.single-toolbar-show-zoom-button` (added in 1.24.3b) |
+| 1.23.3b, 1.23.4b, 1.24b, 1.24.1b, 1.24.2b | All | `browser.urlbar.suggest.topsites`, `zen.urlbar.single-toolbar-show-zoom-button` |
+| 1.24.3b, 1.25b | All | `browser.urlbar.suggest.topsites` (Zen locks it on until 1.25.1b) |
 
 A version between two rows works at least as well as the row above it: Zen and Firefox only added
-these buttons and preferences over time, never removed them.
+these buttons and preferences over time, never removed them. A locked preference keeps the value you
+save: it takes effect once you update to a Zen that no longer locks it.
 
 <details>
 <summary>How this was checked</summary>
@@ -58,6 +60,12 @@ against it, and Little Zen's URL-bar-only window was checked with and without th
 added `browser.urlbar.unifiedSearchButton.historyInSearchMode` was read from the builds of 1.16b to
 1.24b (it arrived with Firefox 154 in 1.21.15b), and the preference was tried in the running 1.22b,
 1.24.3b and 1.25b.
+
+Zen locked `browser.urlbar.suggest.topsites` on (checked in the 1.16b and 1.25b builds and in Zen's
+source of the versions between) until 1.25.1b, which removed the lock. On the running 1.25.1b it was
+turned off and on with the mod installed: the empty URL bar's top sites disappeared and came back at
+once. On the running 1.25b a value set while locked was saved but ignored, and the same profile
+opened with 1.25.1b then used it.
 
 </details>
 

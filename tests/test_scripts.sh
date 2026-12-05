@@ -569,9 +569,9 @@ test_configure() {
     # Section 1: behaviour -> 1 (normal); replace-newtab -> n, so wait-to-clear is
     # skipped; open-on-startup keep; openintab -> y; the 4 remaining keep.
     answers+=$'1\nn\n\ny\n\n\n\n\n'
-    # Section 4: history -> n; bookmark -> d; 17 x keep; maxRichResults -> 007.
+    # Section 4: history -> n; bookmark -> d; 18 x keep; maxRichResults -> 007.
     answers+=$'n\nd\n'
-    answers+=$'\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+    answers+=$'\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
     answers+=$'007\n'
     # Save.
     answers+=$'y\n'
@@ -687,6 +687,30 @@ test_version_dependent_default() {
     check "unknown version: newest default shown" listed 'on \(Zen default\)'
 }
 
+# Top sites (unlocked in Zen 1.25.1b): turning them off skips the questions
+# about the pinned and sponsored shortcuts among them.
+test_topsites_question() {
+    new_home
+    local zen="$HOME_DIR/.zen" p answers=$'4\n' k n
+    # Section 4 ("Suggestions"): Enter (keep) for each question before the top sites one.
+    n=$(awk -F'|' '/^@section/ { s++; next } /^#/ || NF != 8 { next }
+        s == 4 && $2 == "browser.urlbar.suggest.topsites" { print c + 0; exit } s == 4 { c++ }' "$ROOT/lib/catalogue.txt")
+    for ((k = 0; k < n; k++)); do answers="$answers"$'\n'; done
+    make_profile "$zen" "Profiles/t.t"
+    printf '[Profile0]\nName=T\nIsRelative=1\nPath=Profiles/t.t\nDefault=1\n' >"$zen/profiles.ini"
+    p="$zen/Profiles/t.t"
+
+    run_tty "${answers}n"$'\nq\ny\n' configure.sh
+    check "top sites question asked" out_has "When the URL bar is empty, show your top sites?"
+    check "top sites off saved" has_line "$p/prefs.js" 'user_pref("browser.urlbar.suggest.topsites", false);'
+    check "pinned shortcuts skipped with top sites off" out_has 'Skipped "When the URL bar is empty, include your pinned shortcuts?"'
+    check "sponsored shortcuts skipped with top sites off" out_has 'Skipped "When the URL bar is empty, include sponsored shortcuts?"'
+
+    run_tty "${answers}y"$'\nq\ny\n' configure.sh
+    check "top sites on (Zen's default) removes the user value" no_line "$p/prefs.js" 'browser.urlbar.suggest.topsites'
+    check "pinned shortcuts asked with top sites on" out_lacks 'Skipped "When the URL bar is empty, include your pinned shortcuts?"'
+}
+
 # Zen 1.25b moved the mod settings behind Settings > Mods (its own settings
 # window); older versions have Settings > Zen Mods. The scripts name the right one.
 test_mods_settings_path() {
@@ -742,7 +766,7 @@ test_pref_string_escaping() {
 for t in test_bootstrap_blocks_identical test_install_legacy_root test_xdg_flatpak_and_ambiguity \
     test_absolute_profile_and_fresh_files test_macos_layout test_invalid_themes_json test_mods_stylesheet test_zen_running \
     test_configure test_version_dependent_default test_pref_string_escaping test_backup_removal_failure \
-    test_update_behaviour test_mods_settings_path test_nothing_left_behind; do
+    test_update_behaviour test_mods_settings_path test_topsites_question test_nothing_left_behind; do
     $t
 done
 

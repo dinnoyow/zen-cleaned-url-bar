@@ -118,7 +118,7 @@ What each script does, its options and what stays on your computer:
 |---|---|
 | [Install, update and uninstall](docs/install.md) | Choosing a profile, script options, what each script changes, what is kept on your computer, installing by hand (Windows) |
 | [Look settings](docs/look-settings.md) | All 46 look settings, the values they accept and their defaults |
-| [Behaviour settings](docs/behaviour-settings.md) | All 61 behaviour preferences `configure.sh` asks about, their Zen defaults and which are in Zen's settings page |
+| [Behaviour settings](docs/behaviour-settings.md) | All 62 behaviour preferences `configure.sh` asks about, their Zen defaults and which are in Zen's settings page |
 | [Requirements](docs/requirements.md) | Which Zen versions support which options, and the tools the scripts use |
 | [How it works](docs/how-it-works.md) | How Zen loads the mod and what was fixed compared to the original |
 | [Development](docs/development.md) | Running the tests and adding behaviour questions |

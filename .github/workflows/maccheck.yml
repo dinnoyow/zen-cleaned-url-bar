@@ -4,7 +4,7 @@ on:
     branches: [claude/project-thread-ssdu25]
 jobs:
   tests:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Versions
@@ -37,7 +37,7 @@ jobs:
   zen:
     needs: tests
     if: always()
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4

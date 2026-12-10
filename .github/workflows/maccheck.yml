@@ -19,7 +19,13 @@ jobs:
           printf '#!/bin/sh\n[ "$1" = -qec ] && exec /usr/bin/script -q "$3" /bin/sh -c "$2"\nexec /usr/bin/script "$@"\n' >"$RUNNER_TEMP/h/script"
           # sed -i (used only by the harness) -> GNU sed; everything else -> macOS sed
           printf '#!/bin/sh\n[ "$1" = -i ] && exec %s "$@"\nexec /usr/bin/sed "$@"\n' "$(brew --prefix)/bin/gsed" >"$RUNNER_TEMP/h/sed"
-          chmod +x "$RUNNER_TEMP/h/script" "$RUNNER_TEMP/h/sed"
+          # The suite fakes Linux folder layouts and switches to macOS itself (uname shim in
+          # test_macos_layout), so the harness reports Linux; the scripts still run macOS's
+          # own bash, awk, sed, tar, mktemp...
+          printf '#!/bin/sh\n[ $# -eq 1 ] && [ "$1" = -s ] && { echo Linux; exit 0; }\nexec /usr/bin/uname "$@"\n' >"$RUNNER_TEMP/h/uname"
+          # fuzz_json_awk.py only knows awks by name: macOS's awk under the name of its origin
+          ln -s /usr/bin/awk "$RUNNER_TEMP/h/original-awk"
+          chmod +x "$RUNNER_TEMP/h/script" "$RUNNER_TEMP/h/sed" "$RUNNER_TEMP/h/uname"
       - name: test_scripts.sh with macOS /bin/bash 3.2 and macOS awk
         run: |
           env -i HOME="$HOME" TMPDIR="$RUNNER_TEMP" PATH="$RUNNER_TEMP/h:/usr/bin:/bin:/usr/sbin:/sbin:$(dirname "$(command -v python3)")" \
@@ -27,8 +33,10 @@ jobs:
           tail -1 "$RUNNER_TEMP/tests.txt" | grep -q ' 0 failed'
       - name: Consistency and fuzz tests
         if: always()
-        run: python3 tests/test_consistency.py && python3 tests/fuzz_json_awk.py
+        run: python3 tests/test_consistency.py && PATH="$RUNNER_TEMP/h:/usr/bin:/bin" python3 tests/fuzz_json_awk.py
   zen:
+    needs: tests
+    if: always()
     runs-on: macos-15
     timeout-minutes: 45
     steps:

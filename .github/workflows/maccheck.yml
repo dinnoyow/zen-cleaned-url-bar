@@ -1,0 +1,53 @@
+name: macOS check (scratch)
+on:
+  push:
+    branches: [claude/project-thread-ssdu25]
+jobs:
+  tests:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versions
+        run: |
+          sw_vers; uname -m; /bin/bash --version | head -1; command -v bash awk sed
+          awk --version 2>&1 | head -1 || true; /usr/bin/awk -version 2>&1 | head -1 || true
+      - name: Test harness tools (GNU-only calls in tests/test_scripts.sh)
+        run: |
+          brew install gnu-sed >/dev/null
+          mkdir -p "$RUNNER_TEMP/h"
+          # GNU `script -qec CMD FILE` -> BSD `script -q FILE /bin/sh -c CMD`
+          printf '#!/bin/sh\n[ "$1" = -qec ] && exec /usr/bin/script -q "$3" /bin/sh -c "$2"\nexec /usr/bin/script "$@"\n' >"$RUNNER_TEMP/h/script"
+          # sed -i (used only by the harness) -> GNU sed; everything else -> macOS sed
+          printf '#!/bin/sh\n[ "$1" = -i ] && exec %s "$@"\nexec /usr/bin/sed "$@"\n' "$(brew --prefix)/bin/gsed" >"$RUNNER_TEMP/h/sed"
+          chmod +x "$RUNNER_TEMP/h/script" "$RUNNER_TEMP/h/sed"
+      - name: test_scripts.sh with macOS /bin/bash 3.2 and macOS awk
+        run: |
+          env -i HOME="$HOME" TMPDIR="$RUNNER_TEMP" PATH="$RUNNER_TEMP/h:/usr/bin:/bin:/usr/sbin:/sbin:$(dirname "$(command -v python3)")" \
+            /bin/bash tests/test_scripts.sh /bin/bash 2>&1 | tee "$RUNNER_TEMP/tests.txt"
+          tail -1 "$RUNNER_TEMP/tests.txt" | grep -q ' 0 failed'
+      - name: Consistency and fuzz tests
+        if: always()
+        run: python3 tests/test_consistency.py && python3 tests/fuzz_json_awk.py
+  zen:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Zen 1.26b
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/zen.dmg" https://github.com/zen-browser/desktop/releases/download/1.26b/zen.macos-universal.dmg
+          hdiutil attach -nobrowse -mountpoint /Volumes/ZenDmg "$RUNNER_TEMP/zen.dmg"
+          ls /Volumes/ZenDmg
+          cp -R /Volumes/ZenDmg/*.app /Applications/
+          ls /Applications | grep -i zen
+          /Applications/Zen.app/Contents/MacOS/zen --version || true
+      - name: Real Zen + scripts
+        env:
+          SHA: ${{ github.sha }}
+          OUT: ${{ runner.temp }}/maccheck
+        run: python3 -u .github/maccheck/mac_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maccheck
+          path: ${{ runner.temp }}/maccheck

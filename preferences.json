@@ -72,14 +72,14 @@
     },
     {
         "property": "mod.cleanedurlbarext.panel.width",
-        "label": "Panel · Width when floating (% of the window or px, e.g. 60%)",
+        "label": "Panel · Width when floating (% of the window or px, e.g. 60%; not in Little Zen's URL-bar-only window)",
         "type": "string",
         "placeholder": "Zen default",
         "defaultValue": ""
     },
     {
         "property": "mod.cleanedurlbarext.panel.top",
-        "label": "Panel · Distance from the top when floating (% or px, e.g. 20%)",
+        "label": "Panel · Distance from the top when floating (% or px, e.g. 20%; not in Little Zen's URL-bar-only window)",
         "type": "string",
         "placeholder": "Zen default",
         "defaultValue": ""
@@ -334,6 +334,18 @@
         "label": "Search buttons row · Rounded, borderless style",
         "type": "checkbox",
         "defaultValue": true
+    },
+    {
+        "property": "mod.cleanedurlbarext.littlezen.hideclose",
+        "label": "Little Zen · Hide its close (X) button (only Little Zen; Esc still closes it)",
+        "type": "checkbox",
+        "defaultValue": false
+    },
+    {
+        "property": "mod.cleanedurlbarext.littlezen.hidecontainer",
+        "label": "Little Zen · Hide its container label (only Little Zen; its container menu goes too)",
+        "type": "checkbox",
+        "defaultValue": false
     },
     {
         "property": "zen.urlbar.behavior",

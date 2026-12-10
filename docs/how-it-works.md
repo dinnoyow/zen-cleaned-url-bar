@@ -40,4 +40,9 @@
   happens to rebuild its mod stylesheet (Zen 1.24.3b and newer no longer rebuild it at startup).
 - **Little Zen's URL-bar-only window stays whole** (Zen 1.25b): Zen sizes that window to the URL bar,
   so the floating width and distance-from-top settings, which would push the bar partly out of it, are
-  not applied there. The rest of the look is.
+  not applied there. The rest of the look is. The same goes for the URL bar opened from a split-view
+  pane's toolbar (Zen 1.26b), which Zen places over that toolbar.
+- **The panel stays see-through on see-through windows** (Zen 1.26b): Zen's blur now puts an opaque
+  white or black box under the open URL bar. While the mod's blur is set, that box is hidden, as it
+  was before 1.26b when it was part of the blur the mod replaces; with Zen's own blur it stays and
+  takes the panel's corner radius.

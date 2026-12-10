@@ -22,7 +22,7 @@ its look and its behaviour.
 ## Features
 
 - **Every part of the look is a setting**: background colour, transparency and blur, corners,
-  border, shadow, fonts, text sizes and colours, row height, which icons show... 46 options in Zen's
+  border, shadow, fonts, text sizes and colours, row height, which icons show... 48 options in Zen's
   mod settings, applied instantly.
 - **Leave a field empty to keep Zen's style**, so you only change what you care about.
 - **The behaviour too**: floating or in place, which suggestions appear, how many results, how
@@ -117,7 +117,7 @@ What each script does, its options and what stays on your computer:
 | Page | What is in it |
 |---|---|
 | [Install, update and uninstall](docs/install.md) | Choosing a profile, script options, what each script changes, what is kept on your computer, installing by hand (Windows) |
-| [Look settings](docs/look-settings.md) | All 46 look settings, the values they accept and their defaults |
+| [Look settings](docs/look-settings.md) | All 48 look settings, the values they accept and their defaults |
 | [Behaviour settings](docs/behaviour-settings.md) | All 62 behaviour preferences `configure.sh` asks about, their Zen defaults and which are in Zen's settings page |
 | [Requirements](docs/requirements.md) | Which Zen versions support which options, and the tools the scripts use |
 | [How it works](docs/how-it-works.md) | How Zen loads the mod and what was fixed compared to the original |

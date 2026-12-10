@@ -29,6 +29,22 @@
     #urlbar[breakout-extend] .urlbar-background {
       backdrop-filter: blur(var(--mod-cleanedurlbarext-panel-blur)) !important;
     }
+
+    /* Zen 1.26b+ puts an opaque box under the open URL bar for its own blur on
+       see-through windows (macOS, Windows Mica, zen.widget.linux.transparency).
+       Before, that box was part of Zen's backdrop-filter, which the blur above
+       replaces; hidden here so the panel stays see-through as it was. */
+    #zen-urlbar-underlay {
+      display: none !important;
+    }
+  }
+
+  /* With Zen's own blur (empty blur field) the box stays: give it the panel's
+     corners, or its fixed 15px corners show past larger ones. */
+  @media -moz-pref("mod.cleanedurlbarext.panel.radius") {
+    #zen-urlbar-underlay {
+      border-radius: var(--mod-cleanedurlbarext-panel-radius) !important;
+    }
   }
 
   @media -moz-pref("mod.cleanedurlbarext.panel.background", "accent") {
@@ -78,11 +94,12 @@
     }
   }
 
-  /* Width and top position of the floating URL bar. Not in Little Zen's URL-bar-only
-     window (Zen 1.25b+): Zen sizes that window to the bar and pins the bar to it, so
-     moving or narrowing the bar would cut it off. */
+  /* Width and top position of the floating URL bar. Not where Zen places the bar
+     itself: Little Zen's URL-bar-only window (Zen 1.25b+), which Zen sizes to the
+     bar, and the URL bar opened from a split-view pane's toolbar
+     ([zen-inline-urlbar], Zen 1.26b+), which Zen puts over that toolbar. */
   @media -moz-pref("mod.cleanedurlbarext.panel.width") {
-    :root:not([zen-little-window-urlbar-only]) #urlbar[open][zen-floating-urlbar="true"] {
+    :root:not([zen-little-window-urlbar-only]) #urlbar[open][zen-floating-urlbar="true"]:not([zen-inline-urlbar]) {
       width: var(--mod-cleanedurlbarext-panel-width) !important;
       min-width: 0 !important;
       max-width: 100% !important;
@@ -90,7 +107,7 @@
   }
 
   @media -moz-pref("mod.cleanedurlbarext.panel.top") {
-    :root:not([zen-little-window-urlbar-only]) #urlbar[open][zen-floating-urlbar="true"] {
+    :root:not([zen-little-window-urlbar-only]) #urlbar[open][zen-floating-urlbar="true"]:not([zen-inline-urlbar]) {
       top: var(--mod-cleanedurlbarext-panel-top) !important;
     }
   }
@@ -357,6 +374,25 @@
 
     #urlbar .search-setting-button {
       margin-inline-end: 0 !important;
+    }
+  }
+
+  /* ===== Little Zen only (Zen 1.25b+). Every rule above also styles Little Zen's
+     URL bar, except the floating width and top in its URL-bar-only window. ===== */
+
+  /* The close button of its URL bar, which closes the URL-bar-only window or the
+     open bar; Esc does the same. */
+  @media -moz-pref("mod.cleanedurlbarext.littlezen.hideclose") {
+    #zen-little-window-urlbar-close {
+      display: none !important;
+    }
+  }
+
+  /* The container label at the start of its resting URL bar. It is also the button
+     that opens Little Zen's container menu. */
+  @media -moz-pref("mod.cleanedurlbarext.littlezen.hidecontainer") {
+    #zen-little-window-container {
+      display: none !important;
     }
   }
 }
